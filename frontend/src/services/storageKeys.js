@@ -4,4 +4,5 @@ export const KEYS = {
   SHELTER_REQUESTS: 'kr_shelter_requests',
   PICKUPS:          'kr_pickups',
   SEEDED:           'kr_seeded',
+  USERS:            'kr_users',
 }

@@ -31,7 +31,7 @@ export function Navbar() {
           {/* CTA */}
           <div className="hidden md:flex items-center gap-3">
             <Button variant="ghost" size="sm" onClick={() => navigate('/login')}>Sign In</Button>
-            <Button variant="primary" size="sm" onClick={() => navigate('/login')}>Get Started</Button>
+            <Button variant="primary" size="sm" onClick={() => navigate('/signup')}>Get Started</Button>
           </div>
 
           {/* Mobile menu toggle */}
@@ -51,7 +51,7 @@ export function Navbar() {
           <a href="#how-it-works" className="text-sm font-medium text-gray-700 py-2" onClick={() => setOpen(false)}>How It Works</a>
           <a href="#features" className="text-sm font-medium text-gray-700 py-2" onClick={() => setOpen(false)}>Features</a>
           <a href="#impact" className="text-sm font-medium text-gray-700 py-2" onClick={() => setOpen(false)}>Impact</a>
-          <Button variant="primary" onClick={() => { navigate('/login'); setOpen(false) }}>Get Started</Button>
+          <Button variant="primary" onClick={() => { navigate('/signup'); setOpen(false) }}>Get Started</Button>
         </div>
       )}
     </nav>

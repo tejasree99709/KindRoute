@@ -26,24 +26,13 @@ function RequireAuth({ children }) {
   return children
 }
 
-function RequireGuest({ children }) {
-  const { user } = useAuth()
-  if (user) {
-    const dest = {
-      'collection-point': '/dashboard/collection',
-      'volunteer':        '/dashboard/volunteer',
-      'shelter':          '/dashboard/shelter',
-    }[user.role] || '/'
-    return <Navigate to={dest} replace />
-  }
-  return children
-}
 
 function AppRoutes() {
   return (
     <Routes>
       <Route path="/"       element={<LandingPage />} />
-      <Route path="/login"  element={<RequireGuest><LoginPage /></RequireGuest>} />
+      <Route path="/login"  element={<LoginPage />} />
+      <Route path="/signup" element={<LoginPage />} />
 
       <Route path="/dashboard/collection" element={<RequireAuth><CollectionDashboard /></RequireAuth>} />
       <Route path="/dashboard/volunteer"  element={<RequireAuth><VolunteerDashboard /></RequireAuth>}  />

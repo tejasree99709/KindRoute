@@ -183,16 +183,17 @@ function CtaSection({ onGetStarted }) {
 
 export function LandingPage() {
   const navigate = useNavigate()
-  const goToLogin = () => navigate('/login')
+  const goToSignup = () => navigate('/signup')
+  const goToLogin  = () => navigate('/login')
 
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
       <main className="flex-1">
-        <HeroSection onGetStarted={goToLogin} />
+        <HeroSection onGetStarted={goToSignup} />
         <HowItWorksSection />
         <FeaturesSection />
-        <CtaSection onGetStarted={goToLogin} />
+        <CtaSection onGetStarted={goToSignup} />
       </main>
       <Footer />
     </div>

@@ -1,5 +1,5 @@
-import React, { createContext, useContext, useState, useEffect } from 'react'
-import { USERS } from '../data/mockData.js'
+import React, { createContext, useContext, useState } from 'react'
+import { registerUser, loginUser } from '../services/userService.js'
 
 const AuthContext = createContext(null)
 
@@ -13,11 +13,20 @@ export function AuthProvider({ children }) {
     }
   })
 
-  function login(role) {
-    const u = USERS[role]
-    if (!u) throw new Error('Invalid role')
-    localStorage.setItem('kr_user', JSON.stringify(u))
-    setUser(u)
+  /** Sign up a new account. Throws on validation/duplicate errors. */
+  function register(fields) {
+    const newUser = registerUser(fields)
+    localStorage.setItem('kr_user', JSON.stringify(newUser))
+    setUser(newUser)
+    return newUser
+  }
+
+  /** Sign in with email + password. Throws on bad credentials. */
+  function login(email, password) {
+    const loggedIn = loginUser(email, password)
+    localStorage.setItem('kr_user', JSON.stringify(loggedIn))
+    setUser(loggedIn)
+    return loggedIn
   }
 
   function logout() {
@@ -26,7 +35,7 @@ export function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, login, logout }}>
+    <AuthContext.Provider value={{ user, register, login, logout }}>
       {children}
     </AuthContext.Provider>
   )
