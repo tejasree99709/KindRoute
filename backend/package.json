@@ -1,0 +1,29 @@
+{
+  "name": "kindroute-backend",
+  "version": "1.0.0",
+  "description": "KindRoute serverless backend – AWS Lambda + DynamoDB",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "start:local": "sam local start-api --env-vars env.local.json --port 3001",
+    "dynamo:local": "docker run -d -p 8000:8000 --name kindroute-dynamodb amazon/dynamodb-local",
+    "dynamo:tables": "node scripts/createLocalTables.js",
+    "seed": "node scripts/seedLocalData.js",
+    "test": "jest --runInBand",
+    "test:unit": "jest tests/unit --runInBand",
+    "test:integration": "jest tests/integration --runInBand",
+    "lint": "eslint functions shared"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.700.0",
+    "@aws-sdk/lib-dynamodb": "^3.700.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "@jest/globals": "^29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": ["**/tests/**/*.test.js"]
+  }
+}
